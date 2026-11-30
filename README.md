@@ -1,0 +1,45 @@
+# EPAM Automation Testing
+
+## About the Project
+
+This is an educational JavaScript test automation project developed as part of the **EPAM Automation Testing course**.
+
+The main goal is to develop practical skills in automated testing, test framework architecture, test design, code quality, test reporting, and code coverage using modern JavaScript tools, industry standards, and best practices.
+
+## Technologies
+
+| Technology | Description |
+| --- | --- |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) | Programming language used for the source code and tests. |
+| ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white) | JavaScript runtime for running project tools and tests. |
+| ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white) | Checks code style and quality. |
+| ![Mocha](https://img.shields.io/badge/Mocha-8D6748?logo=mocha&logoColor=white) | Runs unit tests. |
+| ![Chai](https://img.shields.io/badge/Chai-A30701?logo=chai&logoColor=white) | Provides assertions for tests. |
+| ![Mochawesome](https://img.shields.io/badge/Mochawesome-blue) | Generates test reports. |
+| ![c8](https://img.shields.io/badge/c8-green) | Measures code coverage. |
+
+## Linting
+
+The project uses **ESLint** to check JavaScript code for style and quality issues.
+
+```bash
+npm run lint           # Check code style and quality
+npm run lint -- --fix  # Automatically fix supported issues
+```
+
+Review and fix any remaining issues manually.
+
+## Unit tests
+
+![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)
+
+Tests use **Mocha** and **Chai**. **Mochawesome** generates test reports, and **c8** measures coverage.
+
+```bash
+npm ci                 # Install dependencies
+npm test               # Run tests and generate reports
+npm run coverage       # Run tests and check coverage
+```
+
+- **Test reports:** created in `mochawesome-report/`. Open `mochawesome-report/test-results.html` in a browser. A JSON report is also available in the same folder.
+- **Coverage report:** created in `coverage/`. Open `coverage/index.html` in a browser.
