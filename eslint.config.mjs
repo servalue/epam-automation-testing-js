@@ -55,9 +55,10 @@ export default [
   // WebdriverIO configuration
   {
     files: [
-      'test/ui/**/*.js',
       'wdio.conf.js',
+      'test/ui/**/*.js',
       'test/pages/**/*.js',
+      'test/steps/**/*.js',
     ],
 
     languageOptions: {

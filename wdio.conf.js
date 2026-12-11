@@ -22,7 +22,7 @@ export const config = {
    // of the config file unless it's absolute.
    //
    specs: [
-      './test/ui/**/*.test.js',
+      './test/features/**/*.feature',
    ],
    // Patterns to exclude.
    exclude: [
@@ -140,11 +140,12 @@ export const config = {
       }],
    ],
 
-   // Options to be passed to Mocha.
-   // See the full list at http://mochajs.org/
-   mochaOpts: {
-      ui: 'bdd',
+   // Options to be passed to Cucumber.
+   cucumberOpts: {
+      import: ['./test/steps/**/*.js'],
       timeout: 60000,
+      strict: true,
+      failFast: false,
    },
 
    //
@@ -241,16 +242,16 @@ export const config = {
       * @param {boolean} result.passed    true if test has passed, otherwise false
       * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
       */
-   afterTest: async function (test, context, { passed }) {
+   afterStep: async function (step, scenario, { passed }) {
       if (!passed) {
          mkdirSync('./screenshots', { recursive: true });
 
          const browserName = browser.capabilities.browserName;
-         const testName = test.title.replaceAll(' ', '_');
+         const scenarioName = scenario.name.replaceAll(' ', '_');
          const timestamp = Date.now();
 
          await browser.saveScreenshot(
-            `./screenshots/${browserName}_${testName}_${timestamp}.png`,
+            `./screenshots/${browserName}_${scenarioName}_${timestamp}.png`,
          );
       }
    },
