@@ -1,14 +1,14 @@
+import searchPage from '../pages/search.page.js';
+
 describe('Site search', function () {
   it('should display search panel elements', async function () {
-    await browser.url('/');
+    await searchPage.open();
 
-    const searchButton = await $('//button[contains(@class,"header-search__button")]');
+    await searchPage.openSearch();
 
-    await searchButton.click();
-
-    const searchInput = await $('//input[@id="new_form_search"]');
-    const findButton = await $('//button[contains(@class,"custom-search-button")]');
-    const frequentSearches = await $('//ul[@aria-label="Frequent search"]');
+    const searchInput = await searchPage.searchInput;
+    const findButton = await searchPage.findButton;
+    const frequentSearches = await searchPage.frequentSearches;
 
     await expect(searchInput).toBeDisplayedInViewport();
     await expect(findButton).toBeDisplayedInViewport();
@@ -16,55 +16,47 @@ describe('Site search', function () {
   });
 
   it('should search using a manually entered keyword', async function () {
-    await browser.url('/');
+    await searchPage.open();
 
     const searchValue = 'Automation';
-    const searchButton = await $('//button[contains(@class,"header-search__button")]');
 
-    await searchButton.click();
-
-    const searchInput = await $('//input[@id="new_form_search"]');
-    const findButton = await $('//button[contains(@class,"custom-search-button")]');
-
-    await searchInput.setValue(searchValue);
-
-    await findButton.click();
+    await searchPage.openSearch();
+    await searchPage.enterSearchValue(searchValue);
+    await searchPage.submitSearch();
 
     await expect(browser).toHaveUrl(
       `https://www.epam.com/search?q=${searchValue}`,
     );
 
-    const searchResults = await $$('//article[@class="search-results__item"]');
+    const searchResults = await searchPage.searchResults;
 
     await expect(searchResults).toBeElementsArrayOfSize({ gte: 1 });
   });
 
   it('should search using a frequent search suggestion', async function () {
-    await browser.url('/');
+    await searchPage.open();
 
     const searchValue = 'Cloud';
-    const searchButton = await $('.header-search__button');
 
-    await searchButton.click();
+    await searchPage.openSearchCss();
 
-    const searchOptions = await $$('.frequent-searches__item');
-    const cloudOption = searchOptions[1];
-    const searchInput = await $('#new_form_search');
-    const findButton = await $('.custom-search-button');
+    const cloudOption = await searchPage.getSearchOption(1);
 
     await expect(cloudOption).toHaveText(searchValue);
 
-    await cloudOption.click();
+    await searchPage.selectSearchOption(1);
+
+    const searchInput = await searchPage.searchInputCss;
 
     await expect(searchInput).toHaveValue(searchValue);
 
-    await findButton.click();
+    await searchPage.submitSearchCss();
 
     await expect(browser).toHaveUrl(
       `https://www.epam.com/search?q=${searchValue}`,
     );
 
-    const searchResults = await $$('.search-results__item');
+    const searchResults = await searchPage.searchResultsCss;
 
     await expect(searchResults).toBeElementsArrayOfSize({ gte: 1 });
   });
