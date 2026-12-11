@@ -12,6 +12,10 @@ export default [
       'coverage/**',
       'mochawesome-report/**',
       'test-results/**',
+      'allure-results/**',
+      'allure-report/**',
+      'screenshots/**',
+      'wdio.conf.js',
     ],
   },
 
@@ -45,6 +49,24 @@ export default [
       'import-x/extensions': ['error', 'ignorePackages', {
         js: 'always',
       }],
+    },
+  },
+
+  // WebdriverIO configuration
+  {
+    files: [
+      'wdio.conf.js',
+      'test/pages/**/*.js',
+      'test/steps/**/*.js',
+    ],
+
+    languageOptions: {
+      globals: {
+        browser: 'readonly',
+        $: 'readonly',
+        $$: 'readonly',
+        expect: 'readonly',
+      },
     },
   },
 ];

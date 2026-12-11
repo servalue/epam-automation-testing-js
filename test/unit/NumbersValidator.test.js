@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import NumbersValidator from '../src/NumbersValidator.js';
+import NumbersValidator from '../../src/NumbersValidator.js';
 
 describe('NumbersValidator', function () {
   const validator = new NumbersValidator(); // Create an instance of NumbersValidator
