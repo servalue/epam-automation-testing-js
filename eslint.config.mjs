@@ -56,7 +56,6 @@ export default [
   {
     files: [
       'wdio.conf.js',
-      'test/ui/**/*.js',
       'test/pages/**/*.js',
       'test/steps/**/*.js',
     ],
