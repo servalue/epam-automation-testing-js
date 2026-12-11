@@ -65,6 +65,45 @@ npm run test:ui -- --spec test/ui/home.test.js         # Run one UI test file
 npm run test:ui:report                                 # Run UI tests and generate an Allure report
 ```
 
+### UI test architecture: Page Object Model
+
+The UI tests follow the **Page Object Model (POM)**. Test scenarios describe
+user behavior and contain assertions, while page objects keep page-specific
+selectors and browser interactions out of the test files.
+
+```text
+test/
+├── pages/                 # Page objects: selectors and reusable actions
+│   ├── home.page.js
+│   ├── menu.page.js
+│   └── search.page.js
+└── ui/                    # Mocha UI scenarios and assertions
+    ├── home.test.js
+    ├── menu.test.js
+    └── search.test.js
+```
+
+Each page object is a class exported as a singleton. Element selectors are
+defined in getters, and methods encapsulate actions such as opening a page,
+expanding the menu, or submitting a search. `MenuPage` and `SearchPage` reuse
+`HomePage.open()` to navigate to the site before their scenarios begin.
+
+For example, the search test imports `searchPage` and uses its methods and
+getters rather than locating and interacting with elements directly:
+
+```js
+await searchPage.open();
+await searchPage.openSearch();
+await searchPage.enterSearchValue('Automation');
+await searchPage.submitSearch();
+
+await expect(browser).toHaveUrl('https://www.epam.com/search?q=Automation');
+```
+
+When adding UI coverage, put reusable selectors and interactions in the
+appropriate page object under `test/pages/`, and keep scenario flow and
+assertions in a spec under `test/ui/`.
+
 To generate or open the Allure report separately:
 
 ```bash
