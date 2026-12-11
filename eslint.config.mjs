@@ -57,6 +57,7 @@ export default [
     files: [
       'test/ui/**/*.js',
       'wdio.conf.js',
+      'test/pages/**/*.js',
     ],
 
     languageOptions: {
